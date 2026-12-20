@@ -1,0 +1,163 @@
+
+# ==========================================
+# .NET / C# - Enterprise Git Ignore
+# ==========================================
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+out/
+artifacts/
+publish/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.sln.ide
+
+# Visual Studio Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+
+# JetBrains Rider / ReSharper
+.idea/
+*.sln.iml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!packages/build/
+
+# .NET generated files
+project.lock.json
+project.fragment.lock.json
+*.generated.cs
+GeneratedFiles/
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]enchmark[Rr]esults/
+coverage/
+coverage.*
+*.coverage
+*.coveragexml
+
+# Logs
+*.log
+logs/
+Log/
+LogFiles/
+
+# Application configuration - secrets
+.env
+.env.*
+!.env.example
+!.env.template
+secrets.json
+appsettings.Local.json
+appsettings.Development.Local.json
+
+# Certificates and keys
+*.pfx
+*.p12
+*.key
+*.pem
+*.crt
+*.cer
+*.jks
+*.keystore
+
+# Database files
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime / temporary files
+*.tmp
+*.temp
+*.bak
+*.old
+*.cache
+*.pid
+*.seed
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Azure
+.azure/
+.azure-pipelines-local/
+
+# Node / Frontend dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python / AI / ML generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# AI models and vector databases
+*.gguf
+*.bin
+models/
+model-cache/
+vector-data/
+chroma/
+faiss-index/
+pinecone-local/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+
+# Deployment packages
+*.zip
+*.tar
+*.gz
+*.7z
+
+# Keep important project files
+!README.md
+!LICENSE
+!global.json
+!Directory.Build.props
+!Directory.Build.targets
+!Directory.Packages.props
+!NuGet.Config
