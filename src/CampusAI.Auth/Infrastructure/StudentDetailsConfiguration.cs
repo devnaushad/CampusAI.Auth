@@ -66,33 +66,6 @@ public sealed class StudentDetailsConfiguration : IEntityTypeConfiguration<Stude
         entity.HasIndex(student => student.CampusCode).HasDatabaseName("IdxStudentDetailsCampus");
         entity.HasIndex(student => student.ProgramCode).HasDatabaseName("IdxStudentDetailsProgram");
 
-        entity.HasData(new StudentDetails
-        {
-            StudentDetailsId = 1,
-            Pidm = 230001,
-            StudentId = "S230001",
-            FirstName = "Sample",
-            LastName = "Student",
-            FullName = "Sample Student",
-            Email = "sample.student@example.invalid",
-            PersonalEmail = "sample.personal@example.invalid",
-            CollegeCode = "ENG",
-            CollegeName = "Engineering",
-            DepartmentCode = "CSE",
-            DepartmentName = "Computer Science",
-            ProgramCode = "BSCS",
-            ProgramName = "Bachelor of Computer Science",
-            Major = "Computer Science",
-            AcademicLevel = "Undergraduate",
-            AcademicYear = "2026-2027",
-            CampusCode = "MAIN",
-            EnrollmentDate = new DateOnly(2026, 9, 1),
-            StudentStatus = "ACTIVE",
-            PreferredLanguage = "en",
-            IsInternational = false,
-            IsActive = true,
-            CreatedOn = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Unspecified),
-            CreatedBy = "seed"
-        });
+        entity.HasData(StudentDetailsSeedData.Records);
     }
 }

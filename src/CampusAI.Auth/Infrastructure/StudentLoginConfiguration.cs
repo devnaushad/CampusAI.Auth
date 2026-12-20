@@ -51,21 +51,6 @@ public sealed class StudentLoginConfiguration : IEntityTypeConfiguration<Student
             .HasPrincipalKey<StudentDetails>(student => student.Pidm)
             .HasConstraintName("FkStudentLoginStudentDetails");
 
-        entity.HasData(new StudentLogin
-        {
-            LoginId = 1,
-            Pidm = 230001,
-            StudentId = "S230001",
-            Username = "seed.student",
-            Email = "sample.student@example.invalid",
-            PasswordHash = "SEEDED_ACCOUNT_DISABLED",
-            PasswordAlgo = "PBKDF2",
-            MustChangePwd = "Y",
-            MfaEnabled = "N",
-            Status = "INACTIVE",
-            FailedAttempts = 0,
-            CreatedOn = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Unspecified),
-            CreatedBy = "seed"
-        });
+        entity.HasData(StudentLoginSeedData.Records);
     }
 }

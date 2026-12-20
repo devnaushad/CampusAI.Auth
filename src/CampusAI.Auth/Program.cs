@@ -8,11 +8,16 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
-var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("CampusIdentity");
+var apiContentRoot = Path.Combine(Directory.GetCurrentDirectory(), "src", "CampusAI.Auth");
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = Directory.Exists(apiContentRoot) ? apiContentRoot : AppContext.BaseDirectory
+});
+var connectionString = builder.Configuration.GetConnectionString("CampusAIAuthConnection");
 if (string.IsNullOrWhiteSpace(connectionString))
 {
-    throw new InvalidOperationException("Configure the ConnectionStrings:CampusIdentity setting.");
+    throw new InvalidOperationException("Configure the ConnectionStrings:CampusAIAuthConnection setting.");
 }
 
 var jwtOptions = builder.Configuration.GetSection("Jwt").Get<JwtOptions>()
@@ -67,11 +72,21 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
-if (app.Configuration.GetValue<bool>("Database:EnsureCreated"))
+if (app.Configuration.GetValue<bool>("Database:EnsureCreated") ||
+    app.Configuration.GetValue<bool>("Database:SeedSampleData"))
 {
     await using var scope = app.Services.CreateAsyncScope();
     var database = scope.ServiceProvider.GetRequiredService<CampusIdentityDbContext>();
-    await database.Database.EnsureCreatedAsync();
+
+    if (app.Configuration.GetValue<bool>("Database:EnsureCreated"))
+    {
+        await database.Database.EnsureCreatedAsync();
+    }
+
+    if (app.Configuration.GetValue<bool>("Database:SeedSampleData"))
+    {
+        await CampusIdentitySampleDataSeeder.SeedAsync(database, app.Logger);
+    }
 }
 
 app.UseSwagger();
