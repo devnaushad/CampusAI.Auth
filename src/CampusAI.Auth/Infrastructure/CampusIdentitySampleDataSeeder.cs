@@ -15,11 +15,16 @@ public static class CampusIdentitySampleDataSeeder
         await EnsureStudentLoginTableAsync(database, cancellationToken);
         await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
 
-        var existingStudentPidms = await database.StudentDetails
+        var existingStudents = await database.StudentDetails
             .Where(student => student.Pidm >= FirstPidm && student.Pidm <= LastPidm)
-            .Select(student => student.Pidm)
             .ToListAsync(cancellationToken);
-        var existingStudentPidmSet = existingStudentPidms.ToHashSet();
+        var existingStudentPidmSet = existingStudents.Select(student => student.Pidm).ToHashSet();
+        foreach (var student in existingStudents)
+        {
+            student.IsActive = true;
+            student.StudentStatus = "ACTIVE";
+        }
+
         var missingStudents = StudentDetailsSeedData.Records
             .Where(student => !existingStudentPidmSet.Contains(student.Pidm))
             .ToArray();
@@ -37,12 +42,27 @@ public static class CampusIdentitySampleDataSeeder
                 await database.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT [dbo].[StudentDetails] OFF", CancellationToken.None);
             }
         }
+        else if (existingStudents.Count > 0)
+        {
+            await database.SaveChangesAsync(cancellationToken);
+        }
 
-        var existingLoginPidms = await database.StudentLogins
+        var existingLogins = await database.StudentLogins
             .Where(login => login.Pidm >= FirstPidm && login.Pidm <= LastPidm)
-            .Select(login => login.Pidm)
             .ToListAsync(cancellationToken);
-        var existingLoginPidmSet = existingLoginPidms.ToHashSet();
+        var existingLoginPidmSet = existingLogins.Select(login => login.Pidm).ToHashSet();
+        var seedLoginsByPidm = StudentLoginSeedData.Records.ToDictionary(login => login.Pidm);
+        foreach (var login in existingLogins)
+        {
+            login.Status = "ACTIVE";
+            login.MustChangePwd = "N";
+            login.PasswordAlgo = "PBKDF2";
+            if (login.PasswordHash == StudentLoginSeedData.PasswordHashPlaceholder)
+            {
+                login.PasswordHash = seedLoginsByPidm[login.Pidm].PasswordHash;
+            }
+        }
+
         var missingLogins = StudentLoginSeedData.Records
             .Where(login => !existingLoginPidmSet.Contains(login.Pidm))
             .ToArray();
@@ -59,6 +79,10 @@ public static class CampusIdentitySampleDataSeeder
             {
                 await database.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT [dbo].[StudentLogin] OFF", CancellationToken.None);
             }
+        }
+        else if (existingLogins.Count > 0)
+        {
+            await database.SaveChangesAsync(cancellationToken);
         }
 
         await transaction.CommitAsync(cancellationToken);

@@ -63,7 +63,6 @@ public static class StudentDetailsSeedData
         var city = Cities[(index * 3) % Cities.Length];
         var enrollmentYear = 2020 + (index % 7);
         var enrollmentDate = new DateOnly(enrollmentYear, 9, 1);
-        var isGraduated = enrollmentYear <= 2022 && index % 5 == 0;
 
         return new StudentDetails
         {
@@ -99,8 +98,7 @@ public static class StudentDetailsSeedData
                 _ => "NORTH"
             },
             EnrollmentDate = enrollmentDate,
-            GraduationDate = isGraduated ? enrollmentDate.AddYears(4) : null,
-            StudentStatus = isGraduated ? "GRADUATED" : "ACTIVE",
+            StudentStatus = "ACTIVE",
             EmergencyContactName = $"{FirstNames[(index + 5) % FirstNames.Length]} {lastName}",
             EmergencyContactRelation = index % 2 == 0 ? "Parent" : "Guardian",
             PreferredLanguage = "en",

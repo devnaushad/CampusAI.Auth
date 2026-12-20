@@ -50,7 +50,5 @@ public sealed class StudentLoginConfiguration : IEntityTypeConfiguration<Student
             .HasForeignKey<StudentLogin>(login => login.Pidm)
             .HasPrincipalKey<StudentDetails>(student => student.Pidm)
             .HasConstraintName("FkStudentLoginStudentDetails");
-
-        entity.HasData(StudentLoginSeedData.Records);
     }
 }

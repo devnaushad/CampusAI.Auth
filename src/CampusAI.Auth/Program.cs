@@ -72,8 +72,13 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
-if (app.Configuration.GetValue<bool>("Database:EnsureCreated") ||
-    app.Configuration.GetValue<bool>("Database:SeedSampleData"))
+var seedSampleData = app.Configuration.GetValue<bool>("Database:SeedSampleData");
+if (seedSampleData && !app.Environment.IsDevelopment())
+{
+    throw new InvalidOperationException("Database:SeedSampleData can only be enabled in the Development environment.");
+}
+
+if (app.Configuration.GetValue<bool>("Database:EnsureCreated") || seedSampleData)
 {
     await using var scope = app.Services.CreateAsyncScope();
     var database = scope.ServiceProvider.GetRequiredService<CampusIdentityDbContext>();
@@ -83,7 +88,7 @@ if (app.Configuration.GetValue<bool>("Database:EnsureCreated") ||
         await database.Database.EnsureCreatedAsync();
     }
 
-    if (app.Configuration.GetValue<bool>("Database:SeedSampleData"))
+    if (seedSampleData)
     {
         await CampusIdentitySampleDataSeeder.SeedAsync(database, app.Logger);
     }

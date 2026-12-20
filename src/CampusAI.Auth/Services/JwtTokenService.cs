@@ -1,6 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using System.Text.Json;
 using CampusAI.Auth.Configuration;
 using CampusAI.Auth.Contracts;
 using Microsoft.Extensions.Options;
@@ -10,7 +11,12 @@ namespace CampusAI.Auth.Services;
 
 public sealed class JwtTokenService(IOptions<JwtOptions> options) : IAuthTokenService
 {
-    public AuthResponse CreateToken(string userId, string username, string? email, string userType)
+    public AuthResponse CreateToken(
+        string userId,
+        string username,
+        string? email,
+        string userType,
+        StudentLoginTokenData? studentLogin = null)
     {
         var settings = options.Value;
         var issuedAt = DateTimeOffset.UtcNow;
@@ -27,6 +33,12 @@ public sealed class JwtTokenService(IOptions<JwtOptions> options) : IAuthTokenSe
         {
             claims.Add(new Claim(ClaimTypes.Email, email));
         }
+
+        if (studentLogin is not null)
+        {
+            claims.Add(new Claim("student_login", JsonSerializer.Serialize(studentLogin)));
+        }
+
         var credentials = new SigningCredentials(
             new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.SigningKey)),
             SecurityAlgorithms.HmacSha256);

@@ -65,7 +65,5 @@ public sealed class StudentDetailsConfiguration : IEntityTypeConfiguration<Stude
         entity.HasIndex(student => student.Email).HasDatabaseName("IdxStudentDetailsEmail");
         entity.HasIndex(student => student.CampusCode).HasDatabaseName("IdxStudentDetailsCampus");
         entity.HasIndex(student => student.ProgramCode).HasDatabaseName("IdxStudentDetailsProgram");
-
-        entity.HasData(StudentDetailsSeedData.Records);
     }
 }
